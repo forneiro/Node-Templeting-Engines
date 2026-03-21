@@ -18,14 +18,10 @@ exports.postAddProductPost = (req, res, next) => {
 
 exports.getProducts = (req, res, next) => {
   Product.fetchAll((products) => {
-    res.render("shop/product-list", {
+    res.render("admin/products", {
       prods: products,
-      pageTitle: "Shop",
-      path: "/",
-      hasProducts: products.length > 0,
-      productCSS: true,
-      activeShop: true,
-      layout: false,
+      pageTitle: "Admin Products",
+      path: "/admin/products",
     });
   });
 };
