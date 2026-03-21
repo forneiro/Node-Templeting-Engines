@@ -2,23 +2,10 @@ const path = require("path");
 
 const express = require("express");
 
-const rootDir = require("../util/path");
-const adminData = require("./admin");
+const productsController = require('../controllers/products')
 
 const router = express.Router();
 
-const products = adminData.products;
-
-router.get("/", (req, res, next) => {
-  res.render("shop", {
-    prods: products,
-    pageTitle: "Shop",
-    path: "/",
-    hasProduct: products.length > 0,
-    productCSS: true,
-    activeShop: true,
-    layout: false,
-  });
-});
+router.get("/", productsController.getProducts);
 
 module.exports = router;
